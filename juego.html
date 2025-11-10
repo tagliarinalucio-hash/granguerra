@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unir con Flechas — Primera Guerra Mundial</title>
+<style>
+  body {
+    background-color: #0b1422;
+    color: #fff;
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #6cb4ff;
+    margin-bottom: 10px;
+  }
+
+  p {
+    text-align: center;
+    color: #b0b0b0;
+  }
+
+  .contenedor {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 30px;
+  }
+
+  .columna {
+    background-color: #121d33;
+    border-radius: 8px;
+    padding: 15px;
+    width: 35%;
+  }
+
+  .columna h3 {
+    text-align: center;
+    color: #6cb4ff;
+  }
+
+  .item {
+    background-color: #1c2a45;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .item:hover {
+    background-color: #2e4170;
+  }
+
+  .item.seleccionado {
+    background-color: #6cb4ff;
+    color: black;
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .botones {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .botones button {
+    background-color: #1c2a45;
+    color: #fff;
+    border: 1px solid #6cb4ff;
+    border-radius: 5px;
+    padding: 8px 16px;
+    margin: 0 5px;
+    cursor: pointer;
+  }
+
+  .botones button:hover {
+    background-color: #6cb4ff;
+    color: #000;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+
+<h1>Unir con Flechas — Primera Guerra Mundial</h1>
+<p>Haz clic en un término (izquierda) y luego en su definición o pareja (derecha) para unirlos.</p>
+
+<div class="contenedor">
+  <div class="columna" id="columna-izq">
+    <h3>Términos</h3>
+    <div class="item">Franz Ferdinand</div>
+    <div class="item">Tanques</div>
+    <div class="item">Propaganda</div>
+    <div class="item">Frente occidental</div>
+    <div class="item">Gas mostaza</div>
+    <div class="item">Armisticio</div>
+    <div class="item">Movilización</div>
+    <div class="item">U-boat</div>
+    <div class="item">Trincheras</div>
+    <div class="item">Guerra de desgaste</div>
+  </div>
+
+  <svg id="lineas"></svg>
+
+  <div class="columna" id="columna-der">
+    <h3>Definiciones / Parejas</h3>
+    <div class="item">Archiduque cuyo asesinato en Sarajevo desencadenó la guerra</div>
+    <div class="item">Vehículos blindados que cambiaron la movilidad en el campo de batalla</div>
+    <div class="item">Información usada para influir en la opinión pública y sostener el esfuerzo bélico</div>
+    <div class="item">Principal teatro de operaciones en Europa occidental</div>
+    <div class="item">Agente químico utilizado que causaba heridas graves y ceguera</div>
+    <div class="item">Alto el fuego oficial que puso fin a las hostilidades (11 nov 1918)</div>
+    <div class="item">Convocatoria y preparación de tropas y recursos para la guerra</div>
+    <div class="item">Submarino alemán utilizado en la guerra naval</div>
+    <div class="item">Zonas excavadas para proteger a soldados del fuego enemigo</div>
+    <div class="item">Conflicto donde ambos bandos buscan agotar al enemigo (estancamiento)</div>
+  </div>
+</div>
+
+<div class="botones">
+  <button id="btnMezclar">Mezclar</button>
+  <button id="btnComprobar">Comprobar</button>
+  <button id="btnReiniciar">Reiniciar</button>
+</div>
+
+<footer>
+  © 2025 — Actividad interactiva sobre la Primera Guerra Mundial
+</footer>
+
+<script>
+  const izquierda = document.querySelectorAll("#columna-izq .item");
+  const derecha = document.querySelectorAll("#columna-der .item");
+  const svg = document.getElementById("lineas");
+  let seleccionIzq = null;
+  const uniones = [];
+
+  // Dibujar línea entre dos elementos
+  function dibujarLinea(elem1, elem2, color="#6cb4ff") {
+    const rect1 = elem1.getBoundingClientRect();
+    const rect2 = elem2.getBoundingClientRect();
+    const svgRect = svg.getBoundingClientRect();
+
+    const x1 = rect1.right - svgRect.left;
+    const y1 = rect1.top + rect1.height / 2 - svgRect.top;
+    const x2 = rect2.left - svgRect.left;
+    const y2 = rect2.top + rect2.height / 2 - svgRect.top;
+
+    const linea = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    linea.setAttribute("x1", x1);
+    linea.setAttribute("y1", y1);
+    linea.setAttribute("x2", x2);
+    linea.setAttribute("y2", y2);
+    linea.setAttribute("stroke", color);
+    linea.setAttribute("stroke-width", "2");
+    svg.appendChild(linea);
+  }
+
+  izquierda.forEach((izq) => {
+    izq.addEventListener("click", () => {
+      izquierda.forEach(i => i.classList.remove("seleccionado"));
+      izq.classList.add("seleccionado");
+      seleccionIzq = izq;
+    });
+  });
+
+  derecha.forEach((der) => {
+    der.addEventListener("click", () => {
+      if (seleccionIzq) {
+        der.classList.add("seleccionado");
+        dibujarLinea(seleccionIzq, der);
+        uniones.push({ izq: seleccionIzq.textContent, der: der.textContent });
+        seleccionIzq.classList.remove("seleccionado");
+        seleccionIzq = null;
+      }
+    });
+  });
+
+  // Mezclar definiciones
+  document.getElementById("btnMezclar").addEventListener("click", () => {
+    const lista = document.getElementById("columna-der");
+    const items = Array.from(lista.querySelectorAll(".item"));
+    items.sort(() => Math.random() - 0.5);
+    lista.querySelectorAll(".item").forEach(i => lista.removeChild(i));
+    items.forEach(i => lista.appendChild(i));
+  });
+
+  // Reiniciar
+  document.getElementById("btnReiniciar").addEventListener("click", () => {
+    svg.innerHTML = "";
+    uniones.length = 0;
+    document.querySelectorAll(".item").forEach(i => i.classList.remove("seleccionado"));
+  });
+
+  // Comprobar (muestra cuántas uniones hay)
+  document.getElementById("btnComprobar").addEventListener("click", () => {
+    alert("Has creado " + uniones.length + " uniones.");
+  });
+</script>
+
+</body>
+</html>
